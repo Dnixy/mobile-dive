@@ -1,3 +1,4 @@
+// Changed in this fork: the guide opens inside the app.
 import SwiftUI
 import UIKit
 
@@ -36,11 +37,13 @@ struct FaultSheet: View {
     var body: some View {
         FlightPage(title: "\(fault.label)", id: "flight.fault.done", close: { dismiss() }) {
             FlightTitle(title: fault.title, words: fault.message)
-            FlightSection {
-                Link(destination: fault.link) {
-                    FlightRow(title: "Read the guide", icon: "book") { RowArrow(value: "\(fault.label)", leaves: true) }
+            if let about = GuideText.about(fault.label) {
+                FlightSection {
+                    NavigationLink { GuideTopic(text: about) } label: {
+                        FlightRow(title: "Read the guide", icon: "book") { RowArrow(value: "\(fault.label)") }
+                    }
+                    .buttonStyle(RowButton()).accessibilityIdentifier("flight.fault.guide")
                 }
-                .buttonStyle(RowButton()).accessibilityIdentifier("flight.fault.guide")
             }
             FlightSection(title: "Report",
                 footer: "Setup steps, counts, sound levels, screen sizes, iPhone model and iOS version. Never names, accounts or what was on screen. Nothing is sent unless you share it.") {

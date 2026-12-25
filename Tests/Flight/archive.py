@@ -1,3 +1,4 @@
+# Changed in this fork: its own identifiers.
 """Local inspection only. Never log device IDs, profile bytes or signing identities."""
 import json,plistlib,subprocess,sys
 from pathlib import Path
@@ -74,7 +75,7 @@ def verify(b,identifier):
     role={root:"voice and control" if live else "visible target",route:"local route",widget:"Control Center"}
     return dict(product=b.name,build=i['CFBundleVersion'],version=i['CFBundleShortVersionString'],
         developerProfile=bool(profile['Entitlements'].get('get-task-allow')),signature="valid",role=role[b])
-bundle='io.github.pallavag.skydive.live'
+bundle='com.danieltasci.claudedive'
 data=[verify(root,bundle),verify(route,bundle+'.route'),verify(widget,bundle+'.Controls')]
 assert all(p['build']==data[0]['build'] and p['version']==data[0]['version'] for p in data)
 live=int(data[0]['build'])>=3

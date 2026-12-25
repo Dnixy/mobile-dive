@@ -1,3 +1,4 @@
+// Changed in this fork: its own identifiers.
 import Foundation
 @preconcurrency import NetworkExtension
 
@@ -7,7 +8,7 @@ import Foundation
 /// iOS runs one VPN at a time, so starting ours replaces the owner's. When a
 /// VPN they already run returns 10.7.0.1 to this phone, use it as it is.
 @MainActor final class RecoveryTunnel {
-    static let providerID=(Bundle.main.bundleIdentifier ?? "io.github.pallavag.skydive.live")+".route"
+    static let providerID=(Bundle.main.bundleIdentifier ?? "com.danieltasci.claudedive")+".route"
     private var session:NETunnelProviderSession?
     private(set) var shared=false
     /// Another VPN was up when ours started, so iOS has disconnected it.

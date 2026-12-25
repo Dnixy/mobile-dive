@@ -1,8 +1,9 @@
+# Changed in this fork: runs the checks for calls and accounts.
 .PHONY: test ui extended prepare $(parts)
 prepare:
 	bash Tools/prepare.sh
 # Each part stands alone, so they run side by side.
-parts := Flight/AudioQueue Flight/policy Flight/Session Flight/Screens Flight/receipts Flight/Startup Route/run
+parts := Flight/AudioQueue Flight/policy Flight/Session Flight/Screens Flight/receipts Flight/Startup Flight/Accounts Flight/Call Route/run
 test:
 	@$(MAKE) --no-print-directory -j6 $(parts)
 $(parts):

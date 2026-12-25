@@ -54,3 +54,10 @@ Spoken replies use FluidAudio by FluidInference and Paradee-8M by Sahil Mahendra
 
 Keyboard layouts are adapted from Unicode CLDR release 43, keyboards/osx.
 See iOS/App/Unicode-License.txt for the copyright notice and license.
+
+
+This fork
+Forked from https://github.com/PallavAg/mobile-dive at fd97207a120826b8d416bc5ab0d4d9b2da3140d3.
+Claude is reached directly at Anthropic, OpenRouter is optional, and Apple's speech recognition replaces ElevenLabs.
+The app shows its own burst with a pointer for Claude. The names and the Skydive and OpenRouter icons belong to their owners and only name each service. This fork is not affiliated with them.
+Swift, shell and project files that differ from the original say so in their first lines.

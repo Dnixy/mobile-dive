@@ -1,3 +1,4 @@
+// Changed in this fork: a call can say that it waits, and that a question is still open.
 import Foundation
 
 /// Takes the shared microphone: 48 kHz mono Int16.
@@ -35,6 +36,10 @@ extension SoloAudio: VoiceInput {}
     var onError: ((FlightFault?) -> Void)? { get set }
     var onHangup: (() -> Void)? { get set }
     var onTrouble: ((String) -> Void)? { get set }
+    /// Work waits for the internet or a busy service. Nil once it goes on.
+    var onWaiting: ((String?) -> Void)? { get set }
+    /// The owner said something to an open question that only a tap can answer.
+    var onRemind: (() -> Void)? { get set }
 
     /// Returns when the call is over. `earlier` is set when it is dialled again.
     func connect(account: GlideAccount, capture: PhoneCapture, earlier: String?) async throws
@@ -56,4 +61,6 @@ extension PhoneCall {
 extension PhoneSession: PhoneCall {
     var voice: any VoiceInput { input }
     var clear: (() -> Bool)? { get { nil } set {} }
+    var onWaiting: ((String?) -> Void)? { get { nil } set {} }
+    var onRemind: (() -> Void)? { get { nil } set {} }
 }
